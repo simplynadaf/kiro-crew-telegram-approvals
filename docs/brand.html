@@ -1,0 +1,105 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>brand</title>
+<style>
+  :root { --base:#060a14; --panel:#0d1628; --line:#1c2b4a; --ink:#eef3ff; --mute:#93a3c4;
+          --tg:#2aabee; --kiro:#8b5cf6; --ok:#34d399; --no:#f87171; --warn:#fbbf24; --amber:#fbbf24; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:transparent; font-family:"Inter","DejaVu Sans",system-ui,sans-serif; color:var(--ink); }
+  [hidden] { display:none !important; }
+  /* ---------- cover 1280x640 ---------- */
+  #cover { width:1280px; height:640px; position:relative; overflow:hidden; background:var(--base); }
+  #cover .bg { position:absolute; inset:0;
+    background: radial-gradient(700px 420px at 100% 0%, rgba(42,171,238,.25), transparent 62%),
+                radial-gradient(640px 420px at 0% 100%, rgba(139,92,246,.25), transparent 62%),
+                radial-gradient(rgba(255,255,255,.06) 1px, transparent 1.4px) 0 0/24px 24px; }
+  .left { position:absolute; left:64px; top:66px; width:640px; }
+  .kick { display:inline-flex; gap:10px; align-items:center; font-size:15px; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
+          padding:8px 15px; border-radius:999px; background:rgba(42,171,238,.12); border:1px solid rgba(42,171,238,.5); color:#cfe9ff; }
+  .kick i { width:9px; height:9px; border-radius:50%; background:var(--tg); box-shadow:0 0 12px var(--tg); }
+  h1 { font-size:64px; line-height:1.02; font-weight:900; letter-spacing:-.025em; margin-top:22px; }
+  .g { background:linear-gradient(92deg,var(--tg),var(--kiro)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { font-size:21px; color:#c3cfe8; margin-top:18px; line-height:1.4; max-width:600px; }
+  .chips { display:flex; gap:10px; margin-top:28px; flex-wrap:wrap; max-width:620px; }
+  .chip { font-size:16px; padding:9px 14px; border-radius:12px; background:var(--panel); border:1px solid var(--line); color:#dbe4f7; }
+  .chip b { color:var(--tg); }
+  /* phone */
+  .phone { position:absolute; right:86px; top:40px; width:330px; height:560px; border-radius:42px; background:#0b1020;
+           border:2px solid #24324f; box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 0 8px #0e1426, 0 0 60px rgba(42,171,238,.18); overflow:hidden; }
+  .screen { position:absolute; inset:12px; border-radius:32px; background:linear-gradient(160deg,#7fb08a,#5f9a7a 50%,#88b49a); overflow:hidden; }
+  .bar { height:58px; background:rgba(255,255,255,.95); display:flex; align-items:center; gap:10px; padding:0 14px; color:#111; }
+  .av { width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#a78bfa,#7c3aed); color:#fff; font-weight:800; font-size:13px; display:grid; place-items:center; }
+  .bar b { font-size:14px; display:block; } .bar small { font-size:11px; color:#2aabee; }
+  .msgs { padding:12px 10px; display:flex; flex-direction:column; gap:8px; }
+  .out { align-self:flex-end; background:#e1fec6; color:#111; font-size:12px; padding:8px 10px; border-radius:12px 12px 2px 12px; max-width:85%; }
+  .in { align-self:flex-start; background:#fff; color:#111; font-size:12px; padding:9px 11px; border-radius:12px 12px 12px 2px; max-width:92%; line-height:1.35; }
+  .in code { font-family:"DejaVu Sans Mono",monospace; font-size:10.5px; color:#1a7fc1; }
+  .btns { display:grid; grid-template-columns:1fr 1fr; gap:5px; width:92%; }
+  .btns span { background:rgba(40,70,50,.55); color:#fff; font-size:12px; font-weight:700; text-align:center; padding:8px 0; border-radius:9px; }
+  .btns .w { grid-column:span 2; }
+  .tap { position:absolute; left:912px; top:248px; width:46px; height:46px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 8px rgba(255,255,255,.3), 0 0 24px rgba(42,171,238,.8); }
+  .ghost { position:absolute; right:440px; top:420px; font-size:58px; filter:drop-shadow(0 10px 20px rgba(139,92,246,.6)); }
+  .link { position:absolute; right:418px; top:300px; width:120px; height:3px; background:linear-gradient(90deg,var(--kiro),var(--tg)); transform:rotate(-12deg); }
+  #devto { width:1000px; height:420px; position:relative; overflow:hidden; background: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.4px) 0 0/18px 18px, radial-gradient(520px 300px at 100% 0%, rgba(42,171,238,.25), transparent 62%), radial-gradient(520px 300px at 0% 100%, rgba(139,92,246,.25), transparent 62%), var(--base); }
+  #devto #cover .bg { display:none; }
+  #devto #cover { background:transparent; position:absolute; left:-140px; top:-110px; transform:scale(.68); transform-origin:50% 50%; }
+  /* ---------- banner 1280x150: a chat bubble with read receipts ---------- */
+  #banner { width:1280px; height:150px; position:relative; overflow:hidden; background:var(--base); }
+  #banner .bg { position:absolute; inset:0; background:radial-gradient(500px 150px at 100% 0%, rgba(42,171,238,.16), transparent 70%),
+                radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.4px) 0 0/20px 20px; }
+  .bav { position:absolute; left:40px; top:44px; width:62px; height:62px; border-radius:50%; display:grid; place-items:center;
+         font-size:24px; font-weight:900; color:#fff; box-shadow:0 10px 30px rgba(0,0,0,.4); }
+  .bub { position:absolute; left:122px; top:22px; height:106px; min-width:700px; max-width:880px; padding:18px 120px 16px 26px;
+         background:linear-gradient(135deg,#101b33,#141032); border:1px solid #24345a; border-radius:22px 22px 22px 6px; }
+  .bub::before { content:""; position:absolute; left:-10px; bottom:0; border:10px solid transparent; border-right:12px solid #121a34; border-bottom:0; }
+  .bt { font-size:34px; font-weight:900; letter-spacing:-.01em; }
+  .bs { font-size:17px; color:var(--mute); margin-top:6px; }
+  .meta { position:absolute; right:18px; bottom:12px; font-size:13px; color:#7d8db0; }
+  .meta i { font-style:normal; color:var(--tg); font-weight:900; letter-spacing:-3px; margin-left:6px; }
+  .tagr { position:absolute; right:44px; top:52px; font-size:15px; font-weight:800; padding:9px 16px; border-radius:999px; border:1px solid; }
+</style>
+<div id="cover" hidden>
+  <div class="bg"></div>
+  <div class="left">
+    <div class="kick"><i></i>Kiro Crew · Telegram · AWS</div>
+    <h1>Approve your<br>AI agent from<br><span class="g">your phone</span></h1>
+    <div class="sub">Kiro Crew's built in Telegram channel: chat with the agent, approve or deny real AWS changes, and get hourly reports.</div>
+    <div class="chips">
+      <div class="chip"><b>0</b> deletes run by the agent</div>
+      <div class="chip"><b>1 tap</b> approve or deny</div>
+      <div class="chip"><b>hourly</b> read only report</div>
+      <div class="chip"><b>0</b> extra servers</div>
+    </div>
+  </div>
+  <div class="ghost">👻</div>
+  <div class="phone"><div class="screen">
+    <div class="bar"><div class="av">KA</div><div><b>Kiro Crew Approvals</b><small>bot</small></div></div>
+    <div class="msgs">
+      <div class="out">Tag both volumes with cleanup=pending-review</div>
+      <div class="in">🔐 Approve <code>aws ec2 create-tags --resources vol-0a1b… vol-0c2d… --tags Key=cleanup,Value=pending-review</code>?</div>
+      <div class="btns"><span>✅ Approve</span><span>🚫 Deny</span><span class="w">🤝 Trust this conversation</span></div>
+      <div class="out">Delete them.</div>
+      <div class="in">I can't delete them. My rules block destructive AWS operations such as delete and terminate.</div>
+    </div>
+  </div></div><div class="tap"></div>
+</div>
+<div id="banner" hidden>
+  <div class="bg"></div>
+  <div class="bav" id="bav"></div>
+  <div class="bub"><div class="bt" id="bt"></div><div class="bs" id="bs"></div><div class="meta" id="bm"></div></div>
+  <div class="tagr" id="bg"></div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search), w = q.get('w');
+  if (w === 'cover') document.getElementById('cover').hidden = false;
+  else if (w === 'devto') { const c = document.getElementById('cover'); c.hidden = false;
+    const d = document.createElement('div'); d.id = 'devto'; document.body.prepend(d); d.appendChild(c); }
+  else {
+    document.getElementById('banner').hidden = false;
+    const c = { tg:['#2aabee','#1d7fc0'], kiro:['#8b5cf6','#6d28d9'], ok:['#34d399','#059669'], amber:['#fbbf24','#d97706'] }[q.get('c') || 'tg'];
+    const av = document.getElementById('bav'); av.textContent = q.get('n'); av.style.background = `linear-gradient(135deg,${c[0]},${c[1]})`;
+    document.getElementById('bt').textContent = q.get('t'); document.getElementById('bs').textContent = q.get('s');
+    document.getElementById('bm').innerHTML = `${q.get('m') || 'Kiro Crew'}<i>✓✓</i>`;
+    const g = document.getElementById('bg'); g.textContent = q.get('g'); g.style.color = c[0]; g.style.borderColor = c[0] + '88'; g.style.background = c[0] + '18';
+  }
+</script>
