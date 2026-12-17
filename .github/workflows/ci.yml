@@ -27,6 +27,9 @@ jobs:
       - name: ShellCheck
         run: shellcheck -S warning scripts/*.sh
 
+      - name: IAM policy is valid JSON
+        run: for f in iam/*.json; do jq empty "$f" && echo "ok $f"; done
+
       - name: No Telegram bot tokens, AWS keys or account IDs
         run: |
           if grep -rnE '[0-9]{8,10}:AA[A-Za-z0-9_-]{30,}' --exclude-dir=.git --exclude-dir=.github .; then

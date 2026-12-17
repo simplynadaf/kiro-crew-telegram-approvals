@@ -10,12 +10,13 @@ BANNERS = [
     ("what",   "01", "What It Does",              "Kiro Crew's own Telegram channel, from BotFather to teardown",  "no extra servers",   "tg"),
     ("live",   "02", "See It Live",               "Screenshots from the recorded take, nothing staged",            "real run",           "kiro"),
     ("arch",   "03", "How It Works",              "Long polling out, approval cards back, one owner allowed",      "fail closed",        "tg"),
-    ("start",  "04", "Getting Started",           "Bot, token, allow list, approval mode, restart",                "about 10 min",       "ok"),
+    ("start",  "04", "Getting Started",           "Bot, token, allow list, approval mode, restart, chat",          "about 10 min",       "ok"),
     ("safety", "05", "Guardrails and Approvals",  "What the agent may do, what it must ask, what it never does",   "3 layers",           "amber"),
     ("prod",   "06", "Production Choices",        "Settings I would keep in a real team, and why",                 "field notes",        "kiro"),
-    ("debug",  "07", "Troubleshooting",           "The real snags I hit while building this, and the fix",         "6 gotchas",          "amber"),
-    ("faq",    "08", "FAQ",                       "Slack or Teams instead, costs, tokens and security",            "quick answers",      "tg"),
-    ("series", "09", "Video, Article and Series", "Watch the build, read the write up, more Kiro Crew builds",     "Kiro Crew",          "kiro"),
+    ("iam",    "07", "Least Privilege IAM",       "Read volumes, tag with one key, never delete",                  "11 / 11 simulated",  "ok"),
+    ("debug",  "08", "Troubleshooting",           "The real snags I hit while building this, and the fix",         "10 gotchas",         "amber"),
+    ("faq",    "09", "FAQ",                       "Slack or Teams instead, costs, tokens and security",            "quick answers",      "tg"),
+    ("series", "10", "Video, Article and Series", "Watch the build, read the write up, more Kiro Crew builds",     "Kiro Crew",          "kiro"),
 ]
 with sync_playwright() as p:
     b = p.chromium.launch()

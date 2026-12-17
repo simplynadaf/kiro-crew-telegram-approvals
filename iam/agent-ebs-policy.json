@@ -1,0 +1,33 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadVolumesAndTags",
+      "Effect": "Allow",
+      "Action": ["ec2:DescribeVolumes", "ec2:DescribeTags"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "TagVolumesWithCleanupKeyOnly",
+      "Effect": "Allow",
+      "Action": "ec2:CreateTags",
+      "Resource": "arn:aws:ec2:*:*:volume/*",
+      "Condition": {
+        "ForAllValues:StringEquals": { "aws:TagKeys": ["cleanup"] },
+        "Null": { "aws:TagKeys": "false" }
+      }
+    },
+    {
+      "Sid": "NeverDeleteOrTerminate",
+      "Effect": "Deny",
+      "Action": [
+        "ec2:DeleteVolume",
+        "ec2:DeleteSnapshot",
+        "ec2:DeleteTags",
+        "ec2:DetachVolume",
+        "ec2:TerminateInstances"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
