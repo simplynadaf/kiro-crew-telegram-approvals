@@ -29,7 +29,9 @@
 </tr>
 </table>
 
-[🤔 What It Does](#-what-it-does) · [📸 See It Live](#-see-it-live) · [🧠 How It Works](#-how-it-works) · [🚀 Getting Started](#-getting-started) · [🛡️ Guardrails](#-guardrails-and-approvals) · [🏭 Production](#-production-choices) · [🔐 IAM](#-least-privilege-iam) · [🐛 Troubleshooting](#-troubleshooting) · [❓ FAQ](#-faq) · [🎬 Video](#-video-article-and-series)
+[🤔 What It Does](#-what-it-does) · [📸 See It Live](#-see-it-live) · [🧠 How It Works](#-how-it-works) · [🚀 Getting Started](#-getting-started) · [🛡️ Guardrails](#-guardrails-and-approvals) · [🏭 Production](#-production-choices) · [🔐 IAM](#-least-privilege-iam) · [🐛 Troubleshooting](#-troubleshooting) · [❓ FAQ](#-faq) · [🎬 Video](#-video-article-and-series) · [🔗 Connect](#-connect-with-me)
+
+**Follow the build:** [![Website](https://img.shields.io/badge/Web-sarvarnadaf.com-2AABEE?style=flat-square&logo=googlechrome&logoColor=white)](https://sarvarnadaf.com) [![YouTube](https://img.shields.io/badge/YouTube-@sarvar--nadaf-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@sarvar-nadaf) [![Dev.to](https://img.shields.io/badge/Dev.to-@sarvar__04-0A0A0A?style=flat-square&logo=devdotto&logoColor=white)](https://dev.to/sarvar_04) [![LinkedIn](https://img.shields.io/badge/LinkedIn-sarvar04-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sarvar04/) [![X](https://img.shields.io/badge/X-@SarvarN__04-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/SarvarN_04) [![AWS Builder](https://img.shields.io/badge/AWS%20Builder-@sarvar-8B5CF6?style=flat-square&logo=amazonaws&logoColor=white)](https://builder.aws.com/community/@sarvar) [![GitHub](https://img.shields.io/badge/GitHub-simplynadaf-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/simplynadaf)
 
 </div>
 
@@ -427,6 +429,22 @@ You can add more IDs to the allow list, but only the owner answers approval card
 
 ---
 
+## 🔗 Connect With Me
+
+I build AI agents on AWS and share every build: code here, walkthroughs on YouTube, write ups on Dev.to.
+
+| | Where | Link |
+|---|---|---|
+| 🌐 | Website and portfolio | [sarvarnadaf.com](https://sarvarnadaf.com) |
+| 📺 | YouTube: Kiro Crew AI Agents | [youtube.com/@sarvar-nadaf](https://www.youtube.com/@sarvar-nadaf) |
+| ✍️ | Dev.to articles | [dev.to/sarvar_04](https://dev.to/sarvar_04) |
+| 💼 | LinkedIn | [linkedin.com/in/sarvar04](https://www.linkedin.com/in/sarvar04/) |
+| 🐦 | X (Twitter) | [x.com/SarvarN_04](https://x.com/SarvarN_04) |
+| ☁️ | AWS Builder Center | [builder.aws.com/community/@sarvar](https://builder.aws.com/community/@sarvar) |
+| 🐙 | GitHub | [github.com/simplynadaf](https://github.com/simplynadaf) |
+
+---
+
 ## 🤝 Contributing
 
 Ideas that would help:
@@ -459,6 +477,7 @@ Cloud Architect · AI Infrastructure & DevOps
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-sarvar04-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sarvar04/)
 [![X](https://img.shields.io/badge/X-@SarvarN__04-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/SarvarN_04)
 [![AWS Builder](https://img.shields.io/badge/AWS%20Builder-@sarvar-8B5CF6?style=flat-square&logo=amazonaws&logoColor=white)](https://builder.aws.com/community/@sarvar)
+[![GitHub](https://img.shields.io/badge/GitHub-simplynadaf-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/simplynadaf)
 
 ⭐ If this saved you a webhook and a weekend, star the repo.
 
