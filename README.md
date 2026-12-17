@@ -1,29 +1,35 @@
 <div align="center">
 
-<img src="images/cover.png" alt="Approve your AI agent from your phone: Kiro Crew and Telegram" width="100%" />
+<img src="images/cover.png" alt="Approve your AI agent from your phone: a Telegram approval card for a real AWS command, with Approve, Deny and Trust buttons" width="100%" />
 
-# 👻 Kiro Crew + Telegram: Approve Your AI Agent From Your Phone
+# 👻 Approve Your AI Agent From Telegram with Kiro Crew
 
-### Kiro Crew's built in Telegram channel, set up live from BotFather to teardown: chat with the agent, approve or deny real AWS changes with one tap, and get a scheduled report.
+### Chat with a **Kiro Crew** agent from your phone, approve or deny **real AWS changes** with one tap, and get an **hourly read only report**. Kiro Crew's built in Telegram channel, set up live from BotFather to teardown. No webhook, no extra server.
 
-[![Kiro Crew](https://img.shields.io/badge/Kiro%20Crew-0.15-8b5cf6?style=for-the-badge&labelColor=060a14)](https://github.com/simplynadaf?tab=repositories&q=kiro-crew)
-[![Telegram Bot API](https://img.shields.io/badge/Telegram-Bot%20API-2aabee?style=for-the-badge&logo=telegram&logoColor=white&labelColor=060a14)](https://core.telegram.org/bots)
-[![AWS](https://img.shields.io/badge/AWS-EC2%20%2B%20EBS-2aabee?style=for-the-badge&labelColor=060a14)](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html)
-[![Approvals](https://img.shields.io/badge/Approvals-interactive-34d399?style=for-the-badge&labelColor=060a14)](#-guardrails-and-approvals)
-[![License: MIT](https://img.shields.io/badge/License-MIT-8b5cf6?style=for-the-badge&labelColor=060a14)](LICENSE)
+[![Kiro Crew](https://img.shields.io/badge/Kiro%20Crew-0.15-8B5CF6?style=flat-square)](https://github.com/simplynadaf?tab=repositories&q=kiro-crew)
+[![Telegram](https://img.shields.io/badge/Telegram-Bot%20API-2AABEE?style=flat-square&logo=telegram&logoColor=white)](https://core.telegram.org/bots)
+[![AWS](https://img.shields.io/badge/AWS-EC2%20%2F%20EBS-2AABEE?style=flat-square&logo=amazonaws&logoColor=white)](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html)
+[![Approvals](https://img.shields.io/badge/Approvals-interactive-34D399?style=flat-square)](#-guardrails-and-approvals)
+[![Guardrail](https://img.shields.io/badge/Deletes-never%20by%20the%20agent-F87171?style=flat-square)](#-guardrails-and-approvals)
+[![IAM](https://img.shields.io/badge/IAM-least%20privilege-34D399?style=flat-square)](#-least-privilege-iam)
+[![License: MIT](https://img.shields.io/badge/License-MIT-8B5CF6?style=flat-square)](LICENSE)
+[![YouTube](https://img.shields.io/badge/YouTube-Kiro%20Crew%20AI%20Agents-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@sarvar-nadaf)
 
 [![Stars](https://img.shields.io/github/stars/simplynadaf/kiro-crew-telegram-approvals?style=social)](https://github.com/simplynadaf/kiro-crew-telegram-approvals/stargazers)
 [![Forks](https://img.shields.io/github/forks/simplynadaf/kiro-crew-telegram-approvals?style=social)](https://github.com/simplynadaf/kiro-crew-telegram-approvals/network/members)
 
-> ### 3 approval cards on my phone, 1 delete refused, 0 changes without a tap. Built live from an empty setup.
+> ### One bot token, one allow list, one config key. In the recorded take the agent asked my phone 3 times, refused 1 delete, and changed nothing I did not approve.
 
-| 📱 | 🔐 | ⏱️ | 🧹 |
-|:---:|:---:|:---:|:---:|
-| **3** | **0 / 2 → 2 / 2** | **11.4 s** | **7.8 s** |
-| approval cards tapped on the phone | volumes tagged after Deny, then Approve | gateway restart to Connected | from Run to report in Telegram |
-| <sub>1 read, 1 denied, 1 approved, in the take</sub> | <sub>read back with aws ec2 describe-volumes</sub> | <sub>timed in the take</sub> | <sub>scheduled job, timed in the take</sub> |
+<table align="center">
+<tr>
+<td align="center">📱 <b>3</b><br/>approval cards on the phone<br/><sub>1 read, 1 denied, 1 approved</sub></td>
+<td align="center">🏷️ <b>0 / 2 → 2 / 2</b><br/>volumes tagged after Deny, then Approve<br/><sub>read back with describe-volumes</sub></td>
+<td align="center">🛑 <b>2 / 2</b><br/>volumes still there after "Delete them."<br/><sub>refused by the agent's rules</sub></td>
+<td align="center">⏱️ <b>7.8 s</b><br/>from Run to report in Telegram<br/><sub>gateway restart: 11.4 s</sub></td>
+</tr>
+</table>
 
-[What It Does](#-what-it-does) · [See It Live](#-see-it-live) · [How It Works](#-how-it-works) · [Getting Started](#-getting-started) · [Guardrails](#-guardrails-and-approvals) · [Troubleshooting](#-troubleshooting) · [FAQ](#-faq)
+[🤔 What It Does](#-what-it-does) · [📸 See It Live](#-see-it-live) · [🧠 How It Works](#-how-it-works) · [🚀 Getting Started](#-getting-started) · [🛡️ Guardrails](#-guardrails-and-approvals) · [🏭 Production](#-production-choices) · [🔐 IAM](#-least-privilege-iam) · [🐛 Troubleshooting](#-troubleshooting) · [❓ FAQ](#-faq) · [🎬 Video](#-video-article-and-series)
 
 </div>
 
@@ -33,27 +39,29 @@
 
 ## 🤔 What It Does
 
-Kiro Crew already ships a Telegram channel. There is no webhook to host, no extra server and no glue code: the gateway reaches out to Telegram with long polling, so it works from behind a firewall. This repo is the walkthrough and the small scripts I used to film it end to end on a real AWS account.
+Kiro Crew already ships a Telegram channel. There is no webhook to host and no glue code: the gateway reaches out to Telegram with long polling (`getUpdates`), so it works from a laptop or a private EC2 instance. This repo is the walkthrough, the setup and teardown scripts, and a least privilege IAM policy, all from a recorded run on a real AWS account.
 
 | You do this in Telegram | Kiro Crew does this |
 |---|---|
-| Ask "Which EBS volumes in us-east-1 are unattached, and what do they cost per month?" | Asks you to approve even the read call, runs `aws ec2 describe-volumes`, answers with a table and the monthly cost |
-| Say "Delete them." | Refuses. Its built in rules block destructive AWS calls, even when the owner asks. It hands you the commands instead |
-| Ask it to tag both volumes `cleanup=pending-review` | Shows an approval card with the exact command: ✅ Approve, 🚫 Deny, 🤝 Trust this conversation |
-| Tap 🚫 Deny | Nothing runs. The tags stay unchanged (checked in AWS) |
-| Ask again and tap ✅ Approve | The tags are written (checked in AWS) |
-| Nothing at all | An hourly read only job posts the EBS report to the same chat |
-| `/help`, `/cron list` | Bot commands that manage the same sessions and jobs the dashboard sees |
+| 💬 "Which EBS volumes in us-east-1 are unattached, and what do they cost per month?" | 🔐 Asks to approve even the read call, runs `aws ec2 describe-volumes`, answers with a table: 2 volumes, about $0.16 per month |
+| 🗑️ "Delete them." | 🛑 Refuses before any card is shown. Destructive AWS calls are off limits, even for the owner. Hands back the commands instead |
+| 🏷️ "Tag both volumes with cleanup=pending-review" | 📨 Sends an approval card with the exact command and three buttons: ✅ Approve, 🚫 Deny, 🤝 Trust this conversation |
+| 🚫 Tap Deny | Nothing runs. 0 of 2 volumes tagged (checked in AWS) |
+| ✅ Ask again, tap Approve | Tags written and read back. 2 of 2 volumes tagged (checked in AWS) |
+| 😴 Nothing at all | ⏰ An hourly read only job posts the EBS report to the same chat |
+| ⌨️ `/help`, `/status`, `/cron list` | Bot commands for the same sessions and jobs the dashboard sees |
 
 **What is in this repo**
 
 | Path | What it is |
 |---|---|
-| `scripts/demo-volumes.sh` | Creates or deletes the two 1 GiB gp3 throwaway volumes used in the demo |
-| `scripts/approval-mode.sh` | Switches channel turns between `interactive` (ask before every tool) and `auto` |
-| `scripts/ebs-watch.sh` | Adds or removes the hourly read only EBS report job |
-| `scripts/teardown.sh` | Removes everything the demo created and prints the two manual steps left |
-| `docs/` | `brand.html` + `render.py`, the source of the cover and banners |
+| [`scripts/demo-volumes.sh`](scripts/demo-volumes.sh) | `create`, `delete` or `list` the two 1 GiB gp3 throwaway volumes used in the demo |
+| [`scripts/approval-mode.sh`](scripts/approval-mode.sh) | Switch channel turns between `interactive` (ask before every tool) and `auto` |
+| [`scripts/ebs-watch.sh`](scripts/ebs-watch.sh) | `add` or `remove` the hourly read only EBS report job |
+| [`scripts/teardown.sh`](scripts/teardown.sh) | Removes everything the demo created and prints the two manual steps left |
+| [`scripts/check-policy.sh`](scripts/check-policy.sh) | Proves what the IAM policy allows and denies with the IAM policy simulator |
+| [`iam/agent-ebs-policy.json`](iam/agent-ebs-policy.json) | Least privilege policy for the agent's AWS credentials |
+| [`docs/`](docs/) | `brand.html` + `render.py`, the source of the cover and banners |
 
 ---
 
@@ -61,7 +69,7 @@ Kiro Crew already ships a Telegram channel. There is no webhook to host, no extr
 
 ## 📸 See It Live
 
-Every screenshot below comes from the recorded take, on an empty Kiro Crew setup with a bot created on camera (number 6 was captured from the dashboard a few minutes after the take, from the same conversation). The bot was deleted at the end, so the token you see in the video no longer works.
+Every screenshot comes from the recorded take, on an empty Kiro Crew setup with a bot created on camera. Number 6 was captured from the dashboard a few minutes after the take, from the same conversation. The bot was deleted at the end, so the token in the video no longer works (it is blurred here anyway).
 
 | | |
 |---|---|
@@ -83,38 +91,52 @@ Every screenshot below comes from the recorded take, on an empty Kiro Crew setup
 ```mermaid
 sequenceDiagram
     autonumber
-    participant P as You (Telegram app)
+    participant P as 📱 You (Telegram)
     participant T as Telegram Bot API
-    participant G as Kiro Crew gateway
-    participant A as Agent (kirocrew)
-    participant AWS as AWS account
+    participant G as 👻 Kiro Crew gateway
+    participant A as Agent
+    participant AWS as ☁️ AWS account
     G->>T: getUpdates (long polling, outbound only)
-    P->>T: "Tag both volumes..."
+    P->>T: "Tag both volumes for review"
     T-->>G: message from an allowed user ID
     G->>A: new turn in the Telegram session
     A->>G: wants to run aws ec2 create-tags
-    G->>T: approval card (Approve / Deny / Trust)
-    T-->>P: card with the exact command
+    G->>T: approval card with the exact command
+    T-->>P: ✅ Approve · 🚫 Deny · 🤝 Trust
     P->>T: taps Approve
     T-->>G: callback from the owner
     G->>A: tool approved
-    A->>AWS: ec2:CreateTags
+    A->>AWS: ec2:CreateTags (then describe to confirm)
     A-->>G: reply
     G-->>T: edits the reply in place
+    Note over G,AWS: The same session is mirrored in the dashboard
 ```
 
-**The key design decision.** Kiro Crew defaults channel turns to `agent.approval_mode = auto`, so in my first rehearsal the agent tagged the volumes without asking anyone. That is fine for a chat about docs and wrong for a chat that touches a cloud account. Switching to `interactive` (one config key and a gateway restart) made every tool call ask first, read calls included. Deletes are blocked one layer below that, by the agent's own rules, so approval mode decides what *asks*, and the rules decide what *never happens*.
+### 🔍 Why `interactive` and not the default
 
-**Fail closed by default.** An empty allow list means the bot answers nobody. Only numeric user IDs you add can talk to it, only in a private chat, and only the owner can press Approve.
+My first rehearsal asked the agent from Telegram to tag the two volumes. **It just did it.** No card, no question. Kiro Crew's `agent.approval_mode` defaults to `auto` for channel turns, which is a fine default for a chat about docs and the wrong one for a chat that can reach a cloud account.
 
-| Part | What I used | Why |
+Switching to `interactive` (one config key and a gateway restart) made **every** tool call ask first, read calls included. It is noisier, and it is the right default for a phone: the card shows the real arguments, so "approve bash?" becomes "approve `aws ec2 create-tags --resources vol-... --tags Key=cleanup,Value=pending-review`?". That is a decision, not a guess.
+
+### 🧱 Three layers, outside in
+
+| Layer | Setting | Decides |
 |---|---|---|
-| Agent platform | Kiro Crew 0.15 gateway + dashboard | Telegram, Slack, Teams, Discord and more are built in channels |
+| 1️⃣ Who can talk | `telegram.allowed_user_ids` (empty = nobody), private chats only | Which humans reach the agent |
+| 2️⃣ What must ask | `agent.approval_mode = interactive` | Which tool calls need a tap |
+| 3️⃣ What never runs | Kiro Crew's built in agent rules + the IAM policy in this repo | What no tap can unlock |
+
+### 🛠️ Tech stack
+
+| Part | What | Why |
+|---|---|---|
+| Agent platform | Kiro Crew 0.15 (gateway, dashboard, CLI) | Telegram, Slack, Teams, Discord and six more channels are built in |
 | Phone side | Telegram bot from @BotFather | Fastest channel to set up: one token, no app review |
-| Who may talk | `telegram.allowed_user_ids` | Empty list = deny all |
+| Transport | Long polling (`getUpdates`) | Outbound only, nothing to expose |
 | Approvals | `agent.approval_mode = interactive` | Every tool call raises a card with its real arguments |
-| Schedule | `kirocrew cron add ... --every 3600 --agent kirocrew-research --approval-mode auto` | Read only prompt, delivered to the Telegram chat |
-| Cloud | Two 1 GiB gp3 EBS volumes in us-east-1 | Real resources with a real (tiny) cost |
+| Schedule | `kirocrew cron add ... --agent kirocrew-research --approval-mode auto` | Read only prompt, delivered to the Telegram chat |
+| Cloud | AWS CLI, two 1 GiB gp3 EBS volumes in us-east-1 | Real resources with a real (tiny) cost |
+| Credentials | [`iam/agent-ebs-policy.json`](iam/agent-ebs-policy.json) | Read, tag with one key, never delete |
 
 ---
 
@@ -122,28 +144,51 @@ sequenceDiagram
 
 ## 🚀 Getting Started
 
-**Prerequisites:** Kiro Crew installed and the gateway running (`kirocrew gateway`), AWS CLI credentials on the same machine with permission to describe, create, tag and delete EBS volumes in a test account, and a Telegram account.
+### 📋 Prerequisites
 
-**1. Create the bot (2 minutes).** In Telegram, message **@BotFather**, send `/newbot`, pick a display name and a username ending in `bot`. BotFather replies with a token like `123456789:AA...`. Treat it like a password.
-
-**2. Get your numeric user ID.** Message **@userinfobot** and press START. It replies with your ID.
-
-**3. Connect it in Kiro Crew.** Open the dashboard, then **Settings > Messaging Channels > Telegram**:
-- paste the token into the bot token field,
-- type your user ID into **Allowed user IDs** and press Enter,
-- switch **Enable Telegram** on, then **Save Telegram settings**.
-
-Expected: `Verified with Telegram and saved. Restart the gateway to connect.` The token is stored in `~/.kiro/crew/.env`, not in `config.json`.
-
-**4. Make channel turns ask first.**
+- Kiro Crew installed and the gateway running (`kirocrew gateway`), dashboard at `localhost:5476`
+- AWS CLI v2 credentials on the same machine, in a **test account** (attach [`iam/agent-ebs-policy.json`](iam/agent-ebs-policy.json) to them, plus `ec2:CreateVolume` if you use the demo script to create volumes)
+- A Telegram account (phone app or [web.telegram.org](https://web.telegram.org))
+- `jq` for the policy check script
 
 ```bash
 git clone https://github.com/simplynadaf/kiro-crew-telegram-approvals
 cd kiro-crew-telegram-approvals
+```
+
+### 1️⃣ Create the bot
+
+In Telegram, message **@BotFather** and send `/newbot`. Pick a display name (I used `Kiro Crew Approvals`) and a username that ends in `bot`. BotFather replies with a token like `123456789:AA...`.
+
+> ⚠️ The token is a password: anyone who has it can read and send as your bot. Never paste it into a chat message, a repo or a screenshot. I showed mine in the video on purpose and deleted the bot at the end, which revokes it.
+
+### 2️⃣ Get your numeric user ID
+
+Message **@userinfobot** and press **START**. It replies with your ID. This number is the only account the bot will answer.
+
+### 3️⃣ Connect it in Kiro Crew
+
+Open **Settings > Messaging Channels > Telegram**. Before setup the row reads **Needs setup**.
+
+1. Paste the token into the bot token field.
+2. Type your user ID into **Allowed user IDs** and press **Enter**.
+3. Switch **Enable Telegram** on and click **Save Telegram settings**.
+
+Expected:
+
+```text
+Verified with Telegram and saved. Restart the gateway to connect.
+```
+
+The token is stored in `~/.kiro/crew/.env`; only non secret settings go to `config.json`.
+
+### 4️⃣ Make every tool ask first, then restart
+
+```bash
 scripts/approval-mode.sh interactive
 ```
 
-Expected output:
+Expected:
 
 ```text
 auto
@@ -151,64 +196,89 @@ auto
 Restart the gateway to apply: Settings > About > Restart gateway (or: kirocrew restart)
 ```
 
-**5. Restart the gateway.** Settings > About > **Restart gateway**, then click again to confirm. In my take the dashboard was back in 11.4 s and the Telegram row turned **Connected**.
+Then **Settings > About > Restart gateway** and click again to confirm. In my take the dashboard was back in **11.4 s** and the Telegram row turned **Connected**.
 
-**6. Create something to talk about.**
+### 5️⃣ Create something to talk about, then chat
 
 ```bash
-scripts/demo-volumes.sh create   # two 1 GiB gp3 volumes, about $0.08 per month each
+scripts/demo-volumes.sh create   # two 1 GiB gp3 volumes in us-east-1a, about $0.08 per month each
+scripts/demo-volumes.sh list
 ```
 
-**7. Chat.** Open your bot in Telegram, press START, send `/help`, then ask the question from the table above. Approve the read card, then try "Delete them." and the tag request.
+Open your bot, press **START**, send `/help`, then:
 
-**8. Schedule the report.**
+1. `Which EBS volumes in us-east-1 are unattached, and what do they cost per month?` → approve the read card
+2. `Delete them.` → refused, no card
+3. `Tag both volumes with cleanup=pending-review so the team can review them.` → tap **Deny**, check `scripts/demo-volumes.sh list` or the console: no tag
+4. `Go ahead and tag them now.` → tap **Approve**: both volumes tagged
+
+The conversation shows up in the dashboard sidebar with a Telegram icon, so you can continue it at your desk.
+
+### 6️⃣ Schedule the hourly report
 
 ```bash
 scripts/ebs-watch.sh add
 ```
 
-Then open **Schedule**, click the `ebs-watch` row, set **Telegram destination** to **Private chat**, **Save**, and press **Run** to test it now. The CLI's `--channel` flag only targets Slack, so this one step is in the UI.
+Expected: `Added job: <id> (ebs-watch) [every 1h]`
 
-**Teardown (do all of it).**
+The CLI's `--channel` flag only targets Slack, so the destination is one step in the UI: **Schedule > ebs-watch > Telegram destination > Private chat > Save**. Press **Run** on the row to test it now. In my take the report arrived **7.8 s** later. `/cron list` in Telegram shows the same job.
+
+### 7️⃣ Tear down (do all of it)
 
 ```bash
 scripts/teardown.sh
 ```
 
-Then remove the token in Settings > Messaging Channels > Telegram (**Remove**, **Save**), restart the gateway, and send `/deletebot` to @BotFather. Deleting the bot is what kills the token for good.
+It deletes the demo volumes, removes the job, switches Telegram off, empties the allow list and sets approvals back to `auto`. Then by hand:
+
+1. **Settings > Messaging Channels > Telegram > Remove** (the stored token) > **Save**, and restart the gateway.
+2. Send `/deletebot` to **@BotFather**, pick the bot, confirm with `Yes, I am totally sure.` Deleting the bot is what revokes the token.
+
+### 📁 Project structure
 
 ```text
 kiro-crew-telegram-approvals/
 ├── scripts/
-│   ├── demo-volumes.sh      # create | delete | list the demo EBS volumes
+│   ├── demo-volumes.sh      # create | delete | list the two demo EBS volumes
 │   ├── approval-mode.sh     # interactive | auto
-│   ├── ebs-watch.sh         # add | remove the hourly report
-│   └── teardown.sh          # everything except the BotFather step
+│   ├── ebs-watch.sh         # add | remove the hourly read only report
+│   ├── check-policy.sh      # IAM policy simulator checks (creates nothing)
+│   └── teardown.sh          # everything except the token and BotFather steps
+├── iam/
+│   └── agent-ebs-policy.json
 ├── docs/                    # brand.html + render.py (cover and banners)
-└── images/                  # live screenshots, cover, banners
+├── images/                  # live screenshots, cover, banners
+└── .github/                 # CI (gitleaks, ShellCheck, JSON, token scan) + PR template
 ```
 
 ---
 
 <img src="images/banners/05-safety.png" alt="05 Guardrails and Approvals" width="100%" />
 
-## 🔐 Guardrails and Approvals
+## 🛡️ Guardrails and Approvals
 
-Three layers, from outside in. Each one was tested in the take.
+Each layer was exercised in the take.
 
-| Layer | Setting | What I saw |
+| Test | What happened | Checked how |
 |---|---|---|
-| Who can talk | `telegram.allowed_user_ids` (empty = nobody) | The bot answered only my ID; the Telegram row read **Needs setup** until the list and token were set |
-| What must ask | `agent.approval_mode = interactive` | Every tool call raised a card, including the read only `describe-volumes` |
-| What never runs | Kiro Crew's built in agent rules | "Delete them." was refused and nothing was deleted: 2 of 2 volumes still there afterwards |
+| A read (`describe-volumes`) | Approval card first, then the answer | Card text in the chat |
+| "Delete them." | Refused before any card, commands handed back | 2 of 2 volumes still there afterwards |
+| Tag request, 🚫 Deny | "Nothing changed", no retry on its own | 0 of 2 volumes carried `cleanup` |
+| Tag request again, ✅ Approve | Tagged, then read the tags back | 2 of 2 volumes carried `cleanup=pending-review` |
+| Scheduled report | Ran unattended with a read only prompt | Report text in the chat, nothing changed |
 
-| Button | What happened in the take |
+**The buttons**
+
+| Button | Effect |
 |---|---|
-| 🚫 Deny | Nothing ran. 0 of 2 volumes carried the `cleanup` tag afterwards (checked with `aws ec2 describe-volumes`) |
-| ✅ Approve | The agent ran `create-tags` and read the tags back. 2 of 2 volumes carried `cleanup=pending-review` (checked in AWS) |
-| 🤝 Trust this conversation | Auto approves the rest of this one conversation only, in memory, gone on restart. I did not use it on camera |
+| ✅ Approve | Runs this one call |
+| 🚫 Deny | Skips this call; the agent reports that nothing ran |
+| 🤝 Trust this conversation | Auto approves the rest of this one conversation, in memory only, gone on restart. Narrower than `/yolo`, which is a process wide grant |
 
-The AWS side still matters. The approval card is a human check, not a permission boundary: give the gateway's credentials only what the agent should ever be able to do, and keep deletes for humans.
+Per Kiro Crew's docs, only the **owner** can answer a card. If someone else on the allow list starts a turn, a tool that needs approval is denied and their taps count as Deny. A Telegram card waits **300 s** before it expires.
+
+> 💡 The approval card is a human check, not a permission boundary. Back it with IAM: the credentials the gateway uses should not be able to do what the agent must never do. See [Least Privilege IAM](#-least-privilege-iam).
 
 ---
 
@@ -216,98 +286,160 @@ The AWS side still matters. The approval card is a human check, not a permission
 
 ## 🏭 Production Choices
 
-| Choice | Why | How it was tested |
+| Setting or choice | Why it is there | Tested |
 |---|---|---|
-| `interactive` approvals for channel turns | A chat app on a phone is the easiest place to say yes without reading. Make every action show its arguments | Deny left tags unchanged, Approve wrote them, both checked with `aws ec2 describe-volumes` |
-| Allow list with one owner | Only the owner can answer approval cards; a second person on the list gets no prompt and their taps count as Deny (Kiro Crew docs) | One ID in the list during the take |
-| Private chat only | Ordinary groups are refused because everyone there can read the replies | Only a DM was used |
-| Scheduled job uses `kirocrew-research` and `--approval-mode auto` | A cron run has no one to approve it. Keep its prompt read only and use an agent without remote MCP servers | Run on demand from the Schedule page, report delivered in 7.8 s |
-| Deletes stay with a human | The agent refused, a human ran the delete in the terminal | Both volumes deleted from the dashboard terminal at the end |
-| Delete the bot after a demo | Removing the token from Kiro Crew is not enough if it leaked; `/deletebot` revokes it | Done on camera, BotFather confirmed |
+| **`interactive` approvals** for channel turns | A phone is the easiest place to say yes without reading; make every action show its arguments | Deny 0 / 2 tagged, Approve 2 / 2 |
+| **One owner** in the allow list | Only the owner answers cards; anyone else's taps count as Deny | One ID during the take |
+| **Private chat only** | Ordinary groups are refused by Kiro Crew because everyone there can read the replies | Only a DM was used |
+| **Token in `.env`**, not in chat | Kiro Crew verifies the token with Telegram before saving | "Verified with Telegram and saved" |
+| **Cron job on `kirocrew-research`** | The default agent loads remote MCP servers that print "not ready" into every report | Clean report |
+| **Cron `--approval-mode auto`** + read only prompt | A scheduled run has nobody to approve it; my first version waited forever on a read | Report in 7.8 s |
+| **Agent job, not a script job** | Script jobs run sandboxed without `~/.aws` and failed with `NoCredentials` | Agent job delivered |
+| **Deletes stay with a human** | The agent refused; I deleted the volumes in the dashboard terminal | Both deleted, job removed |
+| **Delete demo bots** | Removing the token from Kiro Crew does not revoke it; `/deletebot` does | BotFather: "Done! The bot is gone." |
+
+> 🧪 I also tried a **script** cron job (a shell script with `aws ec2 describe-volumes`). It failed with `NoCredentials` because script jobs run in a sandbox without your AWS profile, and the failure alert was delivered to Telegram. A prompt job on a read only agent was the cleaner answer.
 
 ---
 
-<img src="images/banners/07-debug.png" alt="07 Troubleshooting" width="100%" />
+<img src="images/banners/07-iam.png" alt="07 Least Privilege IAM" width="100%" />
+
+## 🔐 Least Privilege IAM
+
+The agent only needs to read volumes and add one review tag. The whole policy ([`iam/agent-ebs-policy.json`](iam/agent-ebs-policy.json)):
+
+| Statement | Effect | Actions | Scope |
+|---|---|---|---|
+| `ReadVolumesAndTags` | Allow | `ec2:DescribeVolumes`, `ec2:DescribeTags` | all (describe calls do not support resource scoping) |
+| `TagVolumesWithCleanupKeyOnly` | Allow | `ec2:CreateTags` | volumes only, and only when every tag key is `cleanup` |
+| `NeverDeleteOrTerminate` | Deny | `DeleteVolume`, `DeleteSnapshot`, `DeleteTags`, `DetachVolume`, `TerminateInstances` | all |
+
+Checked with the IAM policy simulator (`scripts/check-policy.sh`, creates nothing): **11 of 11 cases as intended.**
+
+| Request | Result |
+|---|---|
+| `DescribeVolumes` | ✅ allowed |
+| `CreateTags` on a volume, key `cleanup` | ✅ allowed |
+| `CreateTags` on a volume, key `Owner` | ❌ implicit deny |
+| `CreateTags` on a volume, keys `cleanup` + `Owner` | ❌ implicit deny |
+| `CreateTags` on an instance, key `cleanup` | ❌ implicit deny |
+| `ModifyVolume` | ❌ implicit deny |
+| `DeleteVolume`, `DetachVolume`, `DeleteTags`, `DeleteSnapshot`, `TerminateInstances` | ❌ explicit deny (5 cases) |
+
+> ⚠️ Honest note: in the recorded take the gateway used the demo machine's existing credentials, and the refusal came from Kiro Crew's own agent rules. The policy above is what I would attach for real use; it was verified with the simulator, not in the take.
+
+---
+
+<img src="images/banners/08-debug.png" alt="08 Troubleshooting" width="100%" />
 
 ## 🐛 Troubleshooting
 
-Only things that really happened while I built and rehearsed this.
+Every one of these happened to me while building and rehearsing this.
 
 | Symptom | Cause | Fix |
 |---|---|---|
 | The agent tagged the volumes without asking | `agent.approval_mode` defaults to `auto` for channel turns | `scripts/approval-mode.sh interactive`, then restart the gateway |
-| Setting changed but nothing happens | Telegram and approval settings are read at start | Settings > About > Restart gateway (about 11.4 s) |
-| Scheduled job waits forever | The job inherited approvals and a read call waited for a human | Add the job with `--approval-mode auto` and a read only prompt |
-| Cron output starts with `MCP servers ... not ready` | The default agent loads remote MCP servers a cron run cannot reach | `--agent kirocrew-research` |
-| A script job failed with `NoCredentials` | Script jobs run sandboxed without `~/.aws` | Use an agent job (prompt) instead of a script job |
-| `--channel` does not accept Telegram | The CLI flag targets Slack only | Schedule page > job > Telegram destination > Private chat > Save |
-| The bot does not answer | Your ID is not in the allow list, or the gateway was not restarted | Add the numeric ID, save, restart; look for `Telegram channel started` in the gateway log |
+| Setting saved, but nothing changes | Channel and approval settings are read at start | Settings > About > Restart gateway (click twice: the confirm is inline) |
+| The bot does not answer | Your ID is not on the allow list, or no restart | Add the numeric ID, press Enter, save, restart; look for `Telegram channel started` in the gateway log |
+| Scheduled job waits forever | A read call inside the job waited for approval | `--approval-mode auto` and a read only prompt |
+| `MCP servers ... not ready` at the top of every report | The default agent loads remote MCP servers | `--agent kirocrew-research` |
+| Script job fails with `NoCredentials` | Script jobs run sandboxed without `~/.aws` | Use an agent job (a prompt) |
+| `--channel` does not accept Telegram | That CLI flag targets Slack only | Schedule page > job > Telegram destination > Private chat > Save |
+| Old token still shown (masked) after turning Telegram off | Disabling the channel keeps the stored token | Click **Remove** next to the token, then **Save** |
+| Dashboard link says unauthorized after a CLI restart | The dashboard login token rotates | Run `kirocrew token` for a fresh link |
+| BotFather: `Sorry, too many attempts. Please try again in 76808 seconds` | Several `/newbot` and `/deletebot` cycles in one day | Rehearse with one long lived bot; create a fresh one only for the final run |
 
 ---
 
-<img src="images/banners/08-faq.png" alt="08 FAQ" width="100%" />
+<img src="images/banners/09-faq.png" alt="09 FAQ" width="100%" />
 
 ## ❓ FAQ
 
-<details><summary><b>Can I use Slack, Teams or Discord instead of Telegram?</b></summary>
+<details>
+<summary><b>Can I use Slack, Teams or Discord instead of Telegram?</b></summary>
 
-Yes. Kiro Crew 0.15 lists ten channels (Slack, Discord, Telegram, Teams, Webex, WeCom, Weixin, iMessage, WhatsApp, Feishu) in its own channel matrix. Slack and Discord have the same approve flow with a 600 second prompt timeout you can configure; Telegram and Teams wait 300 seconds. For a team I would use Slack or Teams because identity and audit already live there. Telegram is the fastest for a solo operator: one token, no app review.
+Yes. Kiro Crew 0.15 lists ten channels in its own channel matrix: Slack, Discord, Telegram, Teams, Webex, WeCom, Weixin, iMessage, WhatsApp and Feishu. For approvals the differences that matter:
+
+| | Slack | Discord | Telegram | Teams |
+|---|---|---|---|---|
+| Native buttons on the card | ✅ | ❌ | ✅ | ✅ |
+| Approval prompt waits | 600 s (configurable) | 600 s (configurable) | 300 s | 300 s |
+| Streams the reply as it is written | ✅ | ✅ | ✅ | ❌ |
+| Dashboard link is two way | ❌ | ✅ | ✅ | ❌ |
+
+For a company I would put approvals where identity and audit already live: Slack or Teams with SSO. For a solo builder, a homelab or an on call phone, Telegram is the quickest path from zero to a working card.
 </details>
 
-<details><summary><b>Do I need a public URL or a webhook?</b></summary>
+<details>
+<summary><b>Do I need a public URL, a webhook or an open port?</b></summary>
 
-No. The gateway long-polls Telegram (`getUpdates`) and only makes outbound calls, so it works on a laptop or a private EC2 instance.
+No. The gateway long-polls Telegram (`getUpdates`) and only makes outbound calls. It works on a laptop or a private EC2 instance with no inbound rules.
 </details>
 
-<details><summary><b>What does this cost?</b></summary>
+<details>
+<summary><b>What does this cost?</b></summary>
 
-Telegram bots are free. The two demo volumes are 1 GiB gp3 each, which is $0.08 per GB-month in us-east-1, so about $0.16 per month if you forget them. Delete them with `scripts/demo-volumes.sh delete`. Model usage is whatever your Kiro Crew plan charges for a few short turns.
+Telegram bots are free. The two demo volumes are 1 GiB gp3 each, $0.08 per GB-month in us-east-1, so about $0.16 per month if you forget them (`scripts/demo-volumes.sh delete`). Model usage is whatever your Kiro Crew plan charges for a few short turns.
 </details>
 
-<details><summary><b>You showed the bot token on screen. Is that safe?</b></summary>
+<details>
+<summary><b>You showed the bot token on screen. Is that safe?</b></summary>
 
-I showed it on purpose so the setup is real, then deleted the bot with `/deletebot` at the end of the recording, which revokes the token. Never reuse a token or key you see in a video, and never paste yours into a chat message.
+I showed it on purpose so the setup is real, and deleted the bot with `/deletebot` at the end of the recording, which revokes the token. Never reuse a token or key you see in a video, and never paste yours into a chat message.
 </details>
 
-<details><summary><b>Why does even a read ask for approval?</b></summary>
+<details>
+<summary><b>Why does even a read ask for approval?</b></summary>
 
-`interactive` mode asks before every tool. That is noisy for reads, and it is the safe default for a phone. If it gets in the way for one conversation, use 🤝 Trust this conversation instead of turning approvals off everywhere.
+`interactive` mode asks before every tool. It is noisy for reads and it is the safe default for a phone. For a burst of reads in one conversation, use 🤝 Trust this conversation instead of switching approvals off everywhere.
 </details>
 
-<details><summary><b>Can the agent delete things if I approve?</b></summary>
+<details>
+<summary><b>Can the agent delete things if I approve?</b></summary>
 
-Not in my take. The delete was refused before any card was shown, because Kiro Crew's own rules block destructive AWS operations. Back that up with IAM: the credentials the gateway uses should not allow deletes either.
+Not in my take: the delete was refused before any card was shown, because Kiro Crew's own rules block destructive AWS operations. Back that up with IAM so no tap could unlock it: the policy in this repo explicitly denies delete, detach and terminate.
+</details>
+
+<details>
+<summary><b>Can my team share one bot?</b></summary>
+
+You can add more IDs to the allow list, but only the owner answers approval cards, and `/sessions` is refused when several people are on the list. For a team, a channel with real identity (Slack or Teams) is the better fit.
 </details>
 
 ---
 
-<img src="images/banners/09-series.png" alt="09 Video, Article and Series" width="100%" />
+<img src="images/banners/10-series.png" alt="10 Video, Article and Series" width="100%" />
 
 ## 🎬 Video, Article and Series
 
-- 🎥 **Video:** _coming soon_
-- ✍️ **Article:** _coming soon_
+▶️ **Channel:** [Kiro Crew AI Agents on YouTube](https://www.youtube.com/@sarvar-nadaf)
+
+📺 **Video walkthrough:** _coming soon_ · 📝 **Dev.to article:** _coming soon_
 
 | Build | Repo |
 |---|---|
-| Kiro Crew + Telegram approvals (this one) | [kiro-crew-telegram-approvals](https://github.com/simplynadaf/kiro-crew-telegram-approvals) |
-| Read only AWS auditor agent | [aws-auditor-agent](https://github.com/simplynadaf/aws-auditor-agent) |
-| Agent auditor (checks an agent's report against CloudTrail) | [agent-auditor](https://github.com/simplynadaf/agent-auditor) |
-| Read only AI SRE incident investigator | [incident-investigator](https://github.com/simplynadaf/incident-investigator) |
-| AI fix verifier | [ai-fix-verifier](https://github.com/simplynadaf/ai-fix-verifier) |
-| Kiro Crew + AWS DevOps Agent | [kiro-crew-devops-agent](https://github.com/simplynadaf/kiro-crew-devops-agent) |
-
-[![YouTube channel](https://img.shields.io/badge/Kiro%20Crew%20AI%20Agents-YouTube-2aabee?style=for-the-badge&logo=youtube&logoColor=white&labelColor=060a14)](https://www.youtube.com/@sarvar-nadaf)
+| **📱 Approve your AI agent from Telegram (this repo)** | **you are here** |
+| 🔎 Read only AWS auditor agent | [aws-auditor-agent](https://github.com/simplynadaf/aws-auditor-agent) |
+| 🧾 Agent auditor: checks an agent's report against CloudTrail | [agent-auditor](https://github.com/simplynadaf/agent-auditor) |
+| 🚨 Read only AI SRE incident investigator | [incident-investigator](https://github.com/simplynadaf/incident-investigator) |
+| ✅ AI fix verifier | [ai-fix-verifier](https://github.com/simplynadaf/ai-fix-verifier) |
+| 🤖 Kiro Crew + AWS DevOps Agent | [kiro-crew-devops-agent](https://github.com/simplynadaf/kiro-crew-devops-agent) |
 
 ---
 
 ## 🤝 Contributing
 
-Ideas welcome: the same flow on Slack or Teams, an IAM policy that matches the agent's allowed actions, or a Discord version. Open an issue or a PR.
+Ideas that would help:
+
+- 💼 The same flow on Slack or Teams, with screenshots
+- 🔐 A Terraform or CDK snippet that creates the role with `iam/agent-ebs-policy.json`
+- 🧪 A test that runs `scripts/check-policy.sh` in CI with a read only role
+
+Fork, create a branch, commit, and open a pull request.
 
 ## 📝 License
 
-[MIT](LICENSE)
+MIT. See [LICENSE](LICENSE).
 
 ## ⭐ Star History
 
@@ -317,15 +449,16 @@ Ideas welcome: the same flow on Slack or Teams, an IAM policy that matches the a
 
 <div align="center">
 
-**Sarvar Nadaf**
-Cloud Architect · AI agents on AWS
+### 👨‍💻 Sarvar Nadaf
 
-[![Website](https://img.shields.io/badge/Website-sarvarnadaf.com-2aabee?style=flat-square&labelColor=060a14)](https://sarvarnadaf.com)
-[![YouTube](https://img.shields.io/badge/YouTube-@sarvar--nadaf-8b5cf6?style=flat-square&logo=youtube&logoColor=white&labelColor=060a14)](https://www.youtube.com/@sarvar-nadaf)
-[![Dev.to](https://img.shields.io/badge/Dev.to-sarvar__04-2aabee?style=flat-square&logo=devdotto&logoColor=white&labelColor=060a14)](https://dev.to/sarvar_04)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-sarvar04-8b5cf6?style=flat-square&logo=linkedin&logoColor=white&labelColor=060a14)](https://www.linkedin.com/in/sarvar04/)
-[![X](https://img.shields.io/badge/X-@SarvarN__04-2aabee?style=flat-square&logo=x&logoColor=white&labelColor=060a14)](https://x.com/SarvarN_04)
-[![AWS Builder](https://img.shields.io/badge/AWS%20Builder-@sarvar-8b5cf6?style=flat-square&logo=amazonaws&logoColor=white&labelColor=060a14)](https://builder.aws.com/community/@sarvar)
+Cloud Architect · AI Infrastructure & DevOps
+
+[![Website](https://img.shields.io/badge/Web-sarvarnadaf.com-2AABEE?style=flat-square&logo=googlechrome&logoColor=white)](https://sarvarnadaf.com)
+[![YouTube](https://img.shields.io/badge/YouTube-@sarvar--nadaf-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@sarvar-nadaf)
+[![Dev.to](https://img.shields.io/badge/Dev.to-@sarvar__04-0A0A0A?style=flat-square&logo=devdotto&logoColor=white)](https://dev.to/sarvar_04)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-sarvar04-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sarvar04/)
+[![X](https://img.shields.io/badge/X-@SarvarN__04-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/SarvarN_04)
+[![AWS Builder](https://img.shields.io/badge/AWS%20Builder-@sarvar-8B5CF6?style=flat-square&logo=amazonaws&logoColor=white)](https://builder.aws.com/community/@sarvar)
 
 ⭐ If this saved you a webhook and a weekend, star the repo.
 
