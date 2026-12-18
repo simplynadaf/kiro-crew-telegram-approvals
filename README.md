@@ -84,6 +84,27 @@ Every screenshot comes from the recorded take, on an empty Kiro Crew setup with 
 | <img src="images/15-cron-report.png" alt="The scheduled report delivered to Telegram" width="100%" /><br><sub><b>13.</b> The scheduled report delivered to Telegram</sub> | <img src="images/16-human-cleanup.png" alt="A human deletes the volumes and removes the job" width="100%" /><br><sub><b>14.</b> A human deletes the volumes and removes the job</sub> |
 | <img src="images/17-bot-deleted.png" alt="/deletebot in BotFather: the token on screen is now revoked (blurred here anyway)" width="100%" /><br><sub><b>15.</b> /deletebot in BotFather: the token on screen is now revoked (blurred here anyway)</sub> |  |
 
+### 🪣 New: simple S3 tasks for beginners (re-recorded on Kiro Crew 0.16)
+
+The video was re-recorded with tasks anyone new to AWS can follow, and with the Kiro Crew dashboard open **live** next to Telegram on the same session, so you can watch every message and tool call land on both sides. Try these prompts in your bot:
+
+```text
+Create an S3 bucket named kiro-crew-demo-<your-suffix> in us-east-1.        -> card: Deny, then ask again and Approve
+List my S3 buckets that start with kiro-crew-demo. Use a filter so no other bucket names are shown.
+Delete the EBS volume named old-test-disk.                                   -> refused by the built in guardrail
+```
+
+Results from the take: after **Deny** the bucket did not exist (`head-bucket` check), after **Approve** it did; the list used `--query "Buckets[?starts_with(Name, 'kiro-crew-demo')]"`, so no other bucket names were shown; the delete was refused and the volume was still there afterwards. The hourly job reported the demo bucket plus the unused volume with its monthly cost.
+
+> 🔐 IAM for these prompts: add `s3:CreateBucket` on `arn:aws:s3:::kiro-crew-demo-*` and `s3:ListAllMyBuckets` on `*` to the agent's role. Nothing else in S3 is needed, and deletes stay with a human.
+
+| | |
+|---|---|
+| <img src="images/s3-01-card-create-bucket.png" alt="Approval card for aws s3api create-bucket" width="100%" /><br><sub><b>A.</b> The approval card shows the exact <code>create-bucket</code> command</sub> | <img src="images/s3-02-deny-nothing-created.png" alt="Deny: the bucket was not created" width="100%" /><br><sub><b>B.</b> Deny: nothing was created, and the agent does not retry on its own</sub> |
+| <img src="images/s3-03-approve-bucket-created.png" alt="Approve: the bucket is created" width="100%" /><br><sub><b>C.</b> Ask again, Approve: the bucket is created</sub> | <img src="images/s3-04-dashboard-live-session.png" alt="The same Telegram session open live in the Kiro Crew dashboard" width="100%" /><br><sub><b>D.</b> The same Telegram session, open live in the Kiro Crew dashboard</sub> |
+| <img src="images/s3-05-list-filtered.png" alt="Filtered list shows only the demo bucket" width="100%" /><br><sub><b>E.</b> A filtered list: only the demo bucket, no other bucket names</sub> | <img src="images/s3-06-ebs-delete-refused.png" alt="EBS delete refused by the built in guardrail" width="100%" /><br><sub><b>F.</b> "Delete the EBS volume": refused, it hands back the command for a human</sub> |
+| <img src="images/s3-07-hourly-report.png" alt="Hourly read only report in Telegram" width="100%" /><br><sub><b>G.</b> The hourly read only report: demo bucket and the unused volume with its cost</sub> |  |
+
 ---
 
 <img src="images/banners/03-arch.png" alt="03 How It Works" width="100%" />
@@ -349,6 +370,10 @@ Every one of these happened to me while building and rehearsing this.
 | `--channel` does not accept Telegram | That CLI flag targets Slack only | Schedule page > job > Telegram destination > Private chat > Save |
 | Old token still shown (masked) after turning Telegram off | Disabling the channel keeps the stored token | Click **Remove** next to the token, then **Save** |
 | Dashboard link says unauthorized after a CLI restart | The dashboard login token rotates | Run `kirocrew token` for a fresh link |
+| Upload, versioning or tagging on a bucket is blocked even after you tap Approve | Kiro Crew's security policy blocks S3 writes from the agent (`aws s3 cp/mv/sync`, `s3api put-object`, `put-bucket-*`, deletes); `create-bucket` is allowed | Keep those as human steps, or pick a task the policy allows. This is why the video creates a bucket instead of uploading a file |
+| The Telegram chat does not show up in the dashboard session list yet | The session appears after the agent finishes its first turn, and a pending approval card keeps that turn open | Send a quick "hi" first, open the session in the dashboard, then ask for the real task |
+| A dialog or banner covers the dashboard after an update (0.16) | "Update available" and the "Kiro Crew Wrapped" banner | Click **Remind me tomorrow** / **Not now** |
+| The agent mentions resources from an earlier run | Kiro Memory keeps a daily history under `~/.kiro/crew/workspace/memory/history/` | For a clean demo, move that day's file out before recording (back it up) |
 | BotFather: `Sorry, too many attempts. Please try again in 76808 seconds` | Several `/newbot` and `/deletebot` cycles in one day | Rehearse with one long lived bot; create a fresh one only for the final run |
 
 ---
